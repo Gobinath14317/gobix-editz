@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GobiX Editz | Video Editing Portfolio</title>
+<meta name="description" content="GobiX Editz — short-form video editing, anime AMVs, gaming edits, reels and promotional videos.">
+<meta name="theme-color" content="#070b12">
+<meta property="og:title" content="GobiX Editz | Video Editing Portfolio">
+<meta property="og:description" content="Anime AMVs, phonk edits, reels and gaming montages with clean cuts and beat sync.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b12; --panel:#0e1521; --line:#1b2638; --text:#e8edf5; --muted:#8c9ab0;
+  --red:#ff3b5c; --cyan:#36e1ff;
+  --display:'Anton','Impact',sans-serif; --body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.02em;line-height:1.05}
+h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:10px}
+.lead{color:var(--muted);max-width:56ch;margin-bottom:36px}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,11,18,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--display);font-size:1.4rem;letter-spacing:.06em}
+.logo span{color:var(--red)}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{color:var(--muted);font-weight:500;font-size:.95rem;transition:color .2s}
+nav a:hover{color:var(--text)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:6px 14px;border-radius:6px;font:inherit;cursor:pointer}
+
+/* buttons */
+.btn{display:inline-block;padding:12px 24px;border-radius:6px;font-weight:700;border:1px solid transparent;cursor:pointer;font-family:var(--body);font-size:1rem;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-line{border-color:var(--line);color:var(--text)}
+.btn-line:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:100px;position:relative;
+  background:radial-gradient(60% 50% at 85% 20%,rgba(255,59,92,.18),transparent 70%),radial-gradient(50% 50% at 10% 90%,rgba(54,225,255,.12),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.where{color:var(--cyan);font-weight:700;font-size:.9rem;margin-bottom:14px}
+.hero h1{font-size:clamp(3rem,10vw,6.4rem);margin-bottom:20px}
+.hero p{color:var(--muted);max-width:50ch;margin-bottom:28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.reel{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);cursor:pointer;display:block;width:100%;padding:0;color:inherit;text-align:left}
+.reel img{width:100%;height:100%;object-fit:cover;display:block;opacity:.7}
+.reel .ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;letter-spacing:.08em;color:var(--muted);background:linear-gradient(135deg,#101a2b,#0b1220)}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play i{width:68px;height:68px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;box-shadow:0 0 0 8px rgba(255,59,92,.2);transition:transform .2s}
+.reel:hover .play i{transform:scale(1.08)}
+.reel-cap{position:absolute;left:14px;bottom:12px;font-size:.85rem;font-weight:700;background:rgba(7,11,18,.8);padding:4px 10px;border-radius:4px}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.svc{background:var(--bg);padding:26px}
+.svc .ic{font-size:1.5rem;margin-bottom:10px}
+.svc h3{font-size:1.35rem;margin-bottom:6px}
+.svc p{color:var(--muted);font-size:.95rem}
+
+/* work */
+.latest{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);margin-bottom:34px}
+.latest-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;flex-wrap:wrap}
+.latest-head b{font-family:var(--display);font-weight:400;font-size:1.3rem;letter-spacing:.03em}
+.frame{position:relative;aspect-ratio:16/9;background:#000}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{background:none;border:1px solid var(--line);color:var(--muted);padding:7px 16px;border-radius:99px;font:inherit;font-size:.9rem;cursor:pointer;transition:all .2s}
+.chip[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#041018;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;display:block;width:100%;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--red);transform:translateY(-3px)}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#101a2b,#0b1220)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .play i{width:46px;height:46px;box-shadow:none;font-size:.9rem}
+.card-body{padding:14px 16px 18px}
+.tag{color:var(--cyan);font-size:.78rem;font-weight:700}
+.card h3{font-size:1.2rem;margin:4px 0 4px}
+.card p{color:var(--muted);font-size:.9rem}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:26px;color:var(--muted);text-align:center}
+.sub-row{margin-top:30px;text-align:center}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.plan{border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--panel);display:flex;flex-direction:column}
+.plan.pop{border-color:var(--red)}
+.plan h3{font-size:1.2rem;color:var(--muted)}
+.price{font-family:var(--display);font-size:3rem;margin:8px 0 14px}
+.plan ul{list-style:none;margin-bottom:22px;flex:1}
+.plan li{padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.note{color:var(--muted);font-size:.85rem;margin-top:18px;max-width:70ch}
+
+/* contact */
+.contact{text-align:center;background:radial-gradient(50% 80% at 50% 100%,rgba(255,59,92,.16),transparent 70%)}
+.contact .lead{margin-inline:auto}
+.contact .hero-actions{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.9rem}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot nav ul{gap:18px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{width:min(960px,100%)}
+.modal-box .frame{border-radius:10px;overflow:hidden}
+.close{display:block;margin:0 0 10px auto;background:none;border:1px solid var(--line);color:var(--text);padding:6px 14px;border-radius:6px;font:inherit;cursor:pointer}
+
+@media(max-width:800px){
+  .hero-grid{grid-template-columns:1fr}
+  .menu-btn{display:block}
+  nav ul{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav ul.open{display:flex}
+  nav li a{display:block;padding:14px 20px}
+  section{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="logo">GOBIX<span>EDITZ</span></a>
+    <nav aria-label="Main">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navList">Menu</button>
+      <ul id="navList">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Portfolio</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="where">Video editing from Salem, India</p>
+      <h1>Make your content stand out.</h1>
+      <p>GobiX Editz makes short-form videos, anime AMVs, gaming edits and promo content with clean cuts, creative effects and beat sync.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#work">Watch my edits</a>
+        <a class="btn btn-line" href="#contact">Request an edit</a>
+      </div>
+    </div>
+    <!-- Featured reel: filled from FEATURED_ID in the script below -->
+    <button class="reel" id="reel" aria-label="Play featured edit">
+      <div class="ph" id="reelPh">YOUR VISION. MY EDIT.</div>
+      <img id="reelImg" alt="" hidden>
+      <div class="play"><i>▶</i></div>
+      <span class="reel-cap" id="reelCap">Featured edit</span>
+    </button>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Editing services</h2>
+    <p class="lead">Short-form content and creative edits for creators, gaming channels and small businesses.</p>
+    <div class="services">
+      <div class="svc"><div class="ic">⚡</div><h3>Anime AMV &amp; Phonk</h3><p>Beat-synced edits, transitions, motion effects and cinematic colour.</p></div>
+      <div class="svc"><div class="ic">📱</div><h3>Reels &amp; Shorts</h3><p>Vertical videos with clean cuts, captions, music sync and good pacing.</p></div>
+      <div class="svc"><div class="ic">🎮</div><h3>Gaming edits</h3><p>Gameplay highlights, montages, effects and creator intro/outro videos.</p></div>
+      <div class="svc"><div class="ic">✨</div><h3>Intro animations</h3><p>Logo reveals, animated titles and channel identity videos.</p></div>
+      <div class="svc"><div class="ic">📣</div><h3>Promo videos</h3><p>Short promotional edits for products, services and social pages.</p></div>
+      <div class="svc"><div class="ic">🖼️</div><h3>Thumbnails &amp; posters</h3><p>Simple visuals to support your videos and social posts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>My portfolio</h2>
+    <p class="lead">Straight from my YouTube channel. The player below always shows my newest uploads.</p>
+
+    <!-- Auto-updating: plays the channel's uploads playlist, no video IDs needed -->
+    <div class="latest">
+      <div class="latest-head">
+        <b>Latest uploads</b>
+        <a class="btn btn-line" href="https://www.youtube.com/@gobix_editz?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+      </div>
+      <div class="frame">
+        <iframe loading="lazy" title="GobiX Editz latest uploads"
+          src="https://www.youtube-nocookie.com/embed/videoseries?list=UU10YT9laUSvV_BJaoYLt-og"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="filters" id="filters" role="group" aria-label="Filter videos"></div>
+    <div class="grid" id="grid"></div>
+
+    <div class="sub-row">
+      <a class="btn btn-line" href="https://www.youtube.com/@gobix_editz/videos" target="_blank" rel="noopener">See all videos on YouTube</a>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="lead">Introductory estimates. Final price depends on video length, footage, complexity and delivery time.</p>
+    <div class="plans">
+      <div class="plan"><h3>Starter</h3><div class="price">₹150</div>
+        <ul><li>One short video</li><li>Basic cuts and transitions</li><li>One revision</li></ul>
+        <a class="btn btn-line" href="#contact">Ask about Starter</a></div>
+      <div class="plan pop"><h3>Creator</h3><div class="price">₹400</div>
+        <ul><li>Three short videos</li><li>Captions and music sync</li><li>One revision per video</li></ul>
+        <a class="btn btn-red" href="#contact">Ask about Creator</a></div>
+      <div class="plan"><h3>Custom</h3><div class="price">Let's talk</div>
+        <ul><li>AMV or gaming edits</li><li>Promotional videos</li><li>Custom length and effects</li></ul>
+        <a class="btn btn-line" href="#contact">Request a quote</a></div>
+    </div>
+    <p class="note">Prices are starting estimates, not fixed quotes. Confirm scope, deadline, revisions and payment arrangements with a parent or guardian before accepting paid work.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Have a video idea?</h2>
+    <p class="lead">Message me on Instagram with your video type, length and deadline. I'll confirm a quote before any work begins.</p>
+    <div class="hero-actions">
+      <a class="btn btn-red" href="https://www.instagram.com/gobix_editz_173/" target="_blank" rel="noopener">Message on Instagram</a>
+      <a class="btn btn-line" href="https://www.youtube.com/@gobix_editz" target="_blank" rel="noopener">Watch on YouTube</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr"></span> GobiX Editz. All rights reserved.</span>
+    <nav aria-label="Social"><ul style="display:flex;list-style:none">
+      <li><a href="https://www.youtube.com/@gobix_editz" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://www.instagram.com/gobix_editz_173/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://github.com/Gobinath14317" target="_blank" rel="noopener">GitHub</a></li>
+    </ul></nav>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="modal-box">
+    <button class="close" id="closeBtn">Close ✕</button>
+    <div class="frame" id="modalFrame"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   EDIT HERE: add your YouTube video IDs.
+   The ID is the part after v= in the link, e.g.
+   https://www.youtube.com/watch?v=dQw4w9WgXcQ  ->  dQw4w9WgXcQ
+   For Shorts: https://www.youtube.com/shorts/XXXXXXXXXXX -> XXXXXXXXXXX
+   tag must be one of: AMV, Phonk, Shorts, Gaming
+   ============================================================ */
+const FEATURED_ID = "";          // your best edit, shown in the hero
+
+const VIDEOS = [
+  // { id: "VIDEO_ID", title: "Jujutsu Kaisen AMV", tag: "AMV", note: "Beat-synced edit with velocity effects." },
+  // { id: "VIDEO_ID", title: "Demon Slayer AMV",   tag: "AMV", note: "Cinematic colour and transitions." },
+  // { id: "VIDEO_ID", title: "Phonk Edit",         tag: "Phonk", note: "Fast cuts and motion effects." },
+  // { id: "VIDEO_ID", title: "Viral Short",        tag: "Shorts", note: "Vertical edit with captions." },
+];
+
+/* ---------- code below needs no changes ---------- */
+const $ = s => document.querySelector(s);
+const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const modal = $('#modal'), modalFrame = $('#modalFrame');
+let lastFocus = null;
+
+function openVideo(id){
+  lastFocus = document.activeElement;
+  modalFrame.innerHTML = `<iframe title="Video player" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  modal.classList.add('open');
+  $('#closeBtn').focus();
+}
+function closeVideo(){
+  modal.classList.remove('open');
+  modalFrame.innerHTML = '';
+  if(lastFocus) lastFocus.focus();
+}
+$('#closeBtn').onclick = closeVideo;
+modal.addEventListener('click', e => { if(e.target === modal) closeVideo(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeVideo(); });
+
+/* hero reel */
+if(FEATURED_ID){
+  $('#reelImg').src = thumb(FEATURED_ID); $('#reelImg').hidden = false; $('#reelPh').hidden = true;
+  $('#reel').onclick = () => openVideo(FEATURED_ID);
+} else {
+  $('#reelCap').textContent = 'Watch on YouTube';
+  $('#reel').onclick = () => window.open('https://www.youtube.com/@gobix_editz','_blank','noopener');
+}
+
+/* video grid + filters */
+const grid = $('#grid'), filters = $('#filters');
+function render(tag){
+  const list = tag === 'All' ? VIDEOS : VIDEOS.filter(v => v.tag === tag);
+  grid.innerHTML = '';
+  list.forEach(v => {
+    const b = document.createElement('button');
+    b.className = 'card';
+    b.innerHTML = `<div class="thumb"><img loading="lazy" alt="" src="${thumb(v.id)}"><div class="play"><i>▶</i></div></div>
+      <div class="card-body"><span class="tag">${v.tag}</span><h3></h3><p></p></div>`;
+    b.querySelector('h3').textContent = v.title;
+    b.querySelector('p').textContent = v.note || '';
+    b.onclick = () => openVideo(v.id);
+    grid.appendChild(b);
+  });
+}
+if(VIDEOS.length){
+  const tags = ['All', ...new Set(VIDEOS.map(v => v.tag))];
+  tags.forEach((t,i) => {
+    const c = document.createElement('button');
+    c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', i === 0);
+    c.onclick = () => {
+      filters.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+      render(t);
+    };
+    filters.appendChild(c);
+  });
+  render('All');
+} else {
+  filters.remove();
+  grid.outerHTML = '<div class="empty">Pick-your-best edits will appear here. Use the player above to watch all my latest uploads.</div>';
+}
+
+/* nav */
+const menuBtn = $('#menuBtn'), navList = $('#navList');
+menuBtn.onclick = () => { const o = navList.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); };
+navList.querySelectorAll('a').forEach(a => a.onclick = () => { navList.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); });
+$('#yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
